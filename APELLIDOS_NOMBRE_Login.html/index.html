@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión</title>
+ 
+  <style>
+    :root {
+      --primario: #0a1018;
+      --fondo:  #a544a8, #3a39a0;
+      --texto: #2c415f;
+      --error: #742626;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, "Segoe UI", Arial, sans-serif;
+      color: var(--texto);
+      background: linear-gradient(135deg, var(--fondo), #dbeafe);
+    }
+    main {
+      width: 100%;
+      max-width: 400px;
+      padding: 32px;
+      background: #cacae7;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+    }
+    h1 { margin: 0 0 4px; }
+    .logo { font-size: 44px; text-align: center; margin-bottom: 8px; }
+    .sub { margin: 0 0 8px; color: #64748b; }
+
+    * { box-sizing: border-box; }
+    label { display: block; margin: 14px 0 6px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input:focus { outline: 3px solid #93c5fd; border-color: var(--primario); }
+    .campo-clave { display: flex; gap: 8px; }
+    #ver {
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    button[type=submit] {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--primario);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button[type=submit]:hover { filter: brightness(1.15); }
+    #aviso { min-height: 1.4em; color: var(--error); font-weight: 600; }
+    a { color: var(--primario); }
+
+    @media (max-width: 480px) {
+      main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">📖</div>
+
+    <h1>Iniciar sesión</h1>
+    <p class="sub">Escribe tus datos para entrar</p>
+    <form id="login" novalidate>
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" name="correo" placeholder="ana@correo.com" autocomplete="email" required>
+
+      <label for="clave">Contraseña</label>
+      <div class="campo-clave">
+        <input type="password" id="clave" name="clave" placeholder="Mínimo 8 caracteres" autocomplete="current-password" required>
+        <button type="button" id="ver">Mostrar</button>
+      </div>
+
+      <button type="submit">Entrar</button>
+      <p id="aviso" role="alert" aria-live="polite"></p>
+      <a href="#">¿Olvidaste tu contraseña?</a>
+    </form>
+
+  </main>
+  <script>
+    const form  = document.getElementById('login');
+    const correo = document.getElementById('correo');
+    const clave = document.getElementById('clave');
+    const aviso = document.getElementById('aviso');
+    const ver   = document.getElementById('ver');
+
+    ver.addEventListener('click', () => {
+      clave.type = clave.type === 'password' ? 'text' : 'password';
+      ver.textContent = clave.type === 'password' ? 'Mostrar' : 'Ocultar';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();                       // evita que la página se recargue
+      const esCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!esCorreo.test(correo.value.trim())) {
+        aviso.textContent = '⚠️ Escribe un correo válido, por ejemplo ana@correo.com';
+        correo.focus();
+        return;
+      }
+      if (clave.value.length < 8) {
+        aviso.textContent = '⚠️ La contraseña debe tener al menos 8 caracteres';
+        clave.focus();
+        return;
+      }
+      aviso.style.color = 'green';
+      aviso.textContent = '✅ ¡Bienvenida/o! Sesión iniciada';
+    });
+  </script>
+</body>
+</html>
